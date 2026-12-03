@@ -1,117 +1,189 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Mi mundo | Luna Vargas</title>
 
-    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración de colores -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lila: '#A78BFA',
+                        rosado: '#F9A8D4',
+                        lavanda: '#F3E8FF'
+                    }
+                }
+            }
+        }
+    </script>
+
 </head>
 
-<body>
+<body class="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-white text-gray-700">
 
     <!-- ENCABEZADO -->
-    <header class="hero">
-        <div class="hero-contenido">
-            <span class="etiqueta">✦ MI PAGINA PERSONAL ✦</span>
+    <header class="min-h-[420px] flex items-center justify-center text-center px-6 py-20 bg-gradient-to-r from-purple-300 via-pink-200 to-purple-200">
 
-            <h1>¡Hola, soy Luna! 💜</h1>
+        <div class="max-w-3xl mx-auto">
 
-            <p>
+            <span class="inline-block mb-5 px-5 py-2 rounded-full bg-white/60 text-purple-700 text-sm font-semibold tracking-widest shadow-sm">
+                ✦ MI PÁGINA PERSONAL ✦
+            </span>
+
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-purple-900 mb-6">
+                ¡Hola, soy Luna! 💜
+            </h1>
+
+            <p class="text-base sm:text-lg md:text-xl text-purple-800 leading-relaxed mb-8">
                 Un poquito de mí, mis gustos, mis hobbies
                 y las personas que hacen parte de mi vida.
             </p>
 
-            <a href="#sobre-mi" class="boton-hero">
+            <a href="#sobre-mi"
+                class="inline-block px-8 py-3 rounded-full bg-purple-600 text-white font-semibold shadow-lg hover:bg-purple-700 hover:scale-105 transition duration-300">
                 Conóceme un poquito ↓
             </a>
+
         </div>
+
     </header>
 
-    <main>
+
+    <main class="max-w-5xl mx-auto px-5 py-14 space-y-12">
 
         <!-- PERFIL -->
-        <section class="perfil" id="sobre-mi">
+        <section id="sobre-mi"
+            class="bg-white rounded-3xl shadow-xl p-6 sm:p-10 text-center border border-purple-100">
 
-            <div class="perfil-imagen">
-                <img src="foto.jpeg" alt="Fotografía de Luna" class="foto">
+            <div class="mb-6">
+
+                <img src="foto.jpeg"
+                    alt="Fotografía de Luna"
+                    class="w-36 h-36 sm:w-44 sm:h-44 object-cover rounded-full mx-auto border-8 border-purple-100 shadow-lg">
+
             </div>
 
-            <span class="etiqueta-seccion">SOBRE MÍ</span>
+            <span class="text-sm font-bold tracking-widest text-pink-500">
+                SOBRE MÍ
+            </span>
 
-            <h2>Conoce un poco de mí</h2>
+            <h2 class="text-3xl font-bold text-purple-900 mt-3 mb-5">
+                Conoce un poco de mí
+            </h2>
 
-            <p class="descripcion">
+            <p class="max-w-2xl mx-auto text-gray-600 leading-relaxed mb-8">
                 ¡Hola! Soy Luna Vargas, una persona que disfruta
                 aprender cosas nuevas, compartir momentos especiales
                 y descubrir nuevas experiencias.
             </p>
 
-            <div class="datos-personales">
 
-                <div class="dato">
-                    <span class="dato-icono">👩</span>
+            <!-- DATOS PERSONALES -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto mb-10">
+
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-purple-50 border border-purple-100 text-left">
+
+                    <span class="text-3xl">👩</span>
+
                     <div>
-                        <strong>Nombre</strong>
-                        <p>Luna Vargas</p>
+                        <strong class="text-purple-900">Nombre</strong>
+                        <p class="text-gray-600">Luna Vargas</p>
                     </div>
+
                 </div>
 
-                <div class="dato">
-                    <span class="dato-icono">🎂</span>
+
+                <div class="flex items-center gap-4 p-5 rounded-2xl bg-pink-50 border border-pink-100 text-left">
+
+                    <span class="text-3xl">🎂</span>
+
                     <div>
-                        <strong>Edad</strong>
-                        <p>20 años</p>
+                        <strong class="text-purple-900">Edad</strong>
+                        <p class="text-gray-600">20 años</p>
                     </div>
+
                 </div>
 
             </div>
 
-            <h3>✨ Mis hobbies ✨</h3>
 
-            <div class="hobbies">
+            <!-- HOBBIES -->
+            <h3 class="text-2xl font-bold text-purple-900 mb-6">
+                ✨ Mis hobbies ✨
+            </h3>
 
-                <div class="hobby">
-                    <span>🎵</span>
-                    <p>Escuchar música</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+                <div class="p-6 rounded-2xl bg-purple-50 hover:bg-purple-100 hover:-translate-y-1 transition duration-300">
+                    <span class="text-4xl">🎵</span>
+                    <p class="mt-3 font-semibold text-purple-900">
+                        Escuchar música
+                    </p>
                 </div>
 
-                <div class="hobby">
-                    <span>🎬</span>
-                    <p>Ver series y películas</p>
+                <div class="p-6 rounded-2xl bg-pink-50 hover:bg-pink-100 hover:-translate-y-1 transition duration-300">
+                    <span class="text-4xl">🎬</span>
+                    <p class="mt-3 font-semibold text-purple-900">
+                        Ver series y películas
+                    </p>
                 </div>
 
-                <div class="hobby">
-                    <span>💻</span>
-                    <p>Aprender programación</p>
+                <div class="p-6 rounded-2xl bg-purple-50 hover:bg-purple-100 hover:-translate-y-1 transition duration-300">
+                    <span class="text-4xl">💻</span>
+                    <p class="mt-3 font-semibold text-purple-900">
+                        Aprender programación
+                    </p>
                 </div>
 
-                <div class="hobby">
-                    <span>💗</span>
-                    <p>Compartir con amigos y familia</p>
+                <div class="p-6 rounded-2xl bg-pink-50 hover:bg-pink-100 hover:-translate-y-1 transition duration-300">
+                    <span class="text-4xl">💗</span>
+                    <p class="mt-3 font-semibold text-purple-900">
+                        Compartir con amigos y familia
+                    </p>
                 </div>
 
             </div>
 
         </section>
 
+
+
         <!-- FORMULARIO -->
-        <section class="formulario">
+        <section class="bg-white rounded-3xl shadow-xl p-6 sm:p-10 border border-pink-100">
 
-            <span class="etiqueta-seccion">CONEXIONES</span>
+            <div class="text-center mb-8">
 
-            <h2>Agregar un amigo 💌</h2>
+                <span class="text-sm font-bold tracking-widest text-pink-500">
+                    CONEXIONES
+                </span>
 
-            <p class="texto-formulario">
-                Registra a tus amigos y crea tu pequeña lista de personas especiales.
-            </p>
+                <h2 class="text-3xl font-bold text-purple-900 mt-3 mb-3">
+                    Agregar un amigo 💌
+                </h2>
 
-            <form id="formAmigos">
+                <p class="text-gray-600">
+                    Registra a tus amigos y crea tu pequeña lista de personas especiales.
+                </p>
 
-                <div class="campo">
-                    <label for="nombre">Nombre</label>
+            </div>
+
+
+            <form id="formAmigos" class="max-w-xl mx-auto space-y-5">
+
+                <div class="space-y-2">
+
+                    <label for="nombre" class="block font-semibold text-purple-900">
+                        Nombre
+                    </label>
 
                     <input
                         type="text"
@@ -121,11 +193,17 @@
                         minlength="2"
                         pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+"
                         title="Solo se permiten letras y espacios."
+                        class="w-full px-4 py-3 rounded-xl border border-purple-200 bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent transition"
                     >
+
                 </div>
 
-                <div class="campo">
-                    <label for="apellido">Apellido</label>
+
+                <div class="space-y-2">
+
+                    <label for="apellido" class="block font-semibold text-purple-900">
+                        Apellido
+                    </label>
 
                     <input
                         type="text"
@@ -135,53 +213,93 @@
                         minlength="2"
                         pattern="[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+"
                         title="Solo se permiten letras y espacios."
+                        class="w-full px-4 py-3 rounded-xl border border-purple-200 bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent transition"
                     >
+
                 </div>
 
-                <div class="campo">
-                    <label for="email">Correo electrónico</label>
+
+                <div class="space-y-2">
+
+                    <label for="email" class="block font-semibold text-purple-900">
+                        Correo electrónico
+                    </label>
 
                     <input
                         type="email"
                         id="email"
                         placeholder="ejemplo@gmail.com"
                         required
+                        class="w-full px-4 py-3 rounded-xl border border-purple-200 bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent transition"
                     >
+
                 </div>
 
-                <button type="submit" class="boton-guardar">
+
+                <button
+                    type="submit"
+                    class="w-full py-3 rounded-xl bg-gradient-to-r from-purple-500 to-pink-400 text-white font-bold shadow-lg hover:from-purple-600 hover:to-pink-500 hover:scale-[1.02] transition duration-300">
+
                     ✨ Guardar amigo
+
                 </button>
 
             </form>
 
-            <div id="mensaje" class="mensaje"></div>
+
+            <div id="mensaje" class="mt-5 text-center font-semibold" aria-live="polite"></div>
 
         </section>
 
-        <!-- LISTA DE AMIGOS -->
-        <section class="lista">
 
-            <div class="titulo-lista">
+
+        <!-- LISTA DE AMIGOS -->
+        <section class="bg-white rounded-3xl shadow-xl p-6 sm:p-10 border border-purple-100">
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-8">
 
                 <div>
-                    <span class="etiqueta-seccion">MI CÍRCULO</span>
-                    <h2>Mis amigos 💜</h2>
+
+                    <span class="text-sm font-bold tracking-widest text-pink-500">
+                        MI CÍRCULO
+                    </span>
+
+                    <h2 class="text-3xl font-bold text-purple-900 mt-2">
+                        Mis amigos 💜
+                    </h2>
+
                 </div>
 
-                <div class="contador">
-                    <span id="contadorAmigos">0</span>
-                    <small>amigos</small>
+
+                <div class="flex items-center justify-center gap-3 px-6 py-3 rounded-2xl bg-purple-100">
+
+                    <span id="contadorAmigos" class="text-3xl font-extrabold text-purple-700">
+                        0
+                    </span>
+
+                    <small class="font-semibold text-purple-800">
+                        amigos
+                    </small>
+
                 </div>
 
             </div>
 
-            <div id="listaAmigos" class="amigos-grid">
 
-                <div class="estado-vacio">
-                    <span>💌</span>
-                    <p>Aún no has agregado amigos.</p>
-                    <small>¡Anímate a registrar el primero!</small>
+            <div id="listaAmigos" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                <div class="col-span-full text-center py-10 px-4 rounded-2xl bg-purple-50 border border-dashed border-purple-200">
+
+                    <span class="text-5xl">💌</span>
+
+                    <p class="font-semibold text-purple-900 mt-4">
+                        Aún no has agregado amigos.
+                    </p>
+
+                    <small class="text-gray-500">
+                        ¡Anímate a registrar el primero!
+                    </small>
+
                 </div>
 
             </div>
@@ -190,16 +308,25 @@
 
     </main>
 
+
+
     <!-- PIE DE PÁGINA -->
-    <footer>
+    <footer class="bg-purple-900 text-white text-center py-8 px-5">
 
-        <p>Hecho con 💜 por Luna Vargas</p>
+        <p class="font-semibold text-lg">
+            Hecho con 💜 por Luna Vargas
+        </p>
 
-        <small>Mi página personal · 2026</small>
+        <small class="block mt-2 text-purple-200">
+            Mi página personal · 2026
+        </small>
 
     </footer>
 
+
+    <!-- JavaScript -->
     <script src="script.js"></script>
 
 </body>
+
 </html>

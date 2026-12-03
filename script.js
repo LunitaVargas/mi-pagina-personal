@@ -13,16 +13,20 @@ function guardarDatos() {
 
 // Mostrar mensajes
 function mostrarMensaje(texto, tipo) {
+
     mensaje.textContent = texto;
-    mensaje.className = "mensaje " + tipo;
+
+    mensaje.className = tipo === "error"
+        ? "mt-5 text-center font-semibold text-red-600"
+        : "mt-5 text-center font-semibold text-green-600";
 
     setTimeout(function() {
         mensaje.textContent = "";
-        mensaje.className = "mensaje";
+        mensaje.className = "mt-5 text-center font-semibold";
     }, 3000);
 }
 
-// Crear las tarjetas de amigos
+// Crear y mostrar las tarjetas de amigos
 function mostrarAmigos() {
 
     listaAmigos.innerHTML = "";
@@ -33,10 +37,18 @@ function mostrarAmigos() {
     if (amigos.length === 0) {
 
         listaAmigos.innerHTML = `
-            <div class="estado-vacio">
-                <span>💌</span>
-                <p>Aún no has agregado amigos.</p>
-                <small>¡Anímate a registrar el primero!</small>
+            <div class="col-span-full text-center py-10 px-4 rounded-2xl bg-purple-50 border border-dashed border-purple-200">
+
+                <span class="text-5xl">💌</span>
+
+                <p class="font-semibold text-purple-900 mt-4">
+                    Aún no has agregado amigos.
+                </p>
+
+                <small class="text-gray-500">
+                    ¡Anímate a registrar el primero!
+                </small>
+
             </div>
         `;
 
@@ -48,11 +60,13 @@ function mostrarAmigos() {
 
         // Crear tarjeta
         const tarjeta = document.createElement("div");
-        tarjeta.className = "tarjeta-amigo";
+
+        tarjeta.className = "flex flex-col sm:flex-row items-center gap-4 p-5 rounded-2xl bg-purple-50 border border-purple-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300";
 
         // Crear avatar con iniciales
         const avatar = document.createElement("div");
-        avatar.className = "avatar-amigo";
+
+        avatar.className = "w-14 h-14 flex items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-pink-400 text-white text-xl font-bold shadow-md flex-shrink-0";
 
         avatar.textContent =
             amigo.nombre.charAt(0).toUpperCase() +
@@ -60,13 +74,20 @@ function mostrarAmigos() {
 
         // Crear información
         const informacion = document.createElement("div");
-        informacion.className = "info-amigo";
+
+        informacion.className = "flex-1 text-center sm:text-left min-w-0";
 
         const nombreCompleto = document.createElement("h3");
+
+        nombreCompleto.className = "font-bold text-purple-900 text-lg break-words";
+
         nombreCompleto.textContent =
             amigo.nombre + " " + amigo.apellido;
 
         const correo = document.createElement("p");
+
+        correo.className = "text-sm text-gray-600 break-all mt-1";
+
         correo.textContent = amigo.email;
 
         informacion.appendChild(nombreCompleto);
@@ -74,8 +95,10 @@ function mostrarAmigos() {
 
         // Crear botón eliminar
         const botonEliminar = document.createElement("button");
-        botonEliminar.className = "boton-eliminar";
-        botonEliminar.textContent = "Eliminar";
+
+        botonEliminar.className = "px-4 py-2 rounded-xl bg-pink-100 text-pink-700 font-semibold text-sm hover:bg-pink-200 transition duration-300";
+
+        botonEliminar.textContent = "🗑️ Eliminar";
 
         botonEliminar.addEventListener("click", function() {
             eliminarAmigo(indice);
